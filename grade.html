@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kalkulator nilai dengan standar konversi UNAI.">
+    <title>Nilai | Rafael Alfaro Ataupah</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="assets/js/tailwind-config.js"></script>
+    <script src="assets/js/main.js" defer></script>
+    <script src="assets/js/form-utils.js" defer></script>
+    <script src="assets/js/grade.js" defer></script>
+</head>
+<body class="flex min-h-screen flex-col bg-ink font-body text-snow antialiased">
+
+    <header class="border-b border-line">
+        <nav aria-label="Navigasi utama" class="mx-auto flex w-full max-w-5xl items-center justify-between px-5 py-4 sm:px-8">
+            <a href="index.html" class="flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                <img src="assets/images/logo.png" alt="Logo Rafael" class="h-11 w-auto">
+                <span class="text-lg font-semibold tracking-tight">Rafael</span>
+            </a>
+
+            <ul class="hidden items-center gap-7 text-sm md:flex">
+                <li><a href="index.html" class="border-b-2 border-transparent pb-1 text-mute transition hover:text-snow focus:outline-none focus-visible:text-snow">Home</a></li>
+                <li><a href="about.html" class="border-b-2 border-transparent pb-1 text-mute transition hover:text-snow focus:outline-none focus-visible:text-snow">About</a></li>
+                <li><a href="portfolio.html" class="border-b-2 border-transparent pb-1 text-mute transition hover:text-snow focus:outline-none focus-visible:text-snow">Portofolio</a></li>
+                <li><a href="grade.html" aria-current="page" class="border-b-2 border-snow pb-1 text-snow">Nilai</a></li>
+                <li><a href="registration.html" class="border-b-2 border-transparent pb-1 text-mute transition hover:text-snow focus:outline-none focus-visible:text-snow">Registrasi</a></li>
+            </ul>
+
+            <button id="menu-btn" type="button" aria-controls="mobile-menu" aria-expanded="false"
+                class="border border-line px-3 py-2 text-sm text-snow transition hover:border-snow hover:text-snow focus:outline-none focus-visible:ring-2 focus-visible:ring-accent md:hidden">
+                menu
+            </button>
+        </nav>
+
+        <div id="mobile-menu" class="hidden border-t border-line px-5 text-sm md:hidden">
+            <ul>
+                <li><a href="index.html" class="block border-b border-line py-3 text-snow hover:text-snow">Home</a></li>
+                <li><a href="about.html" class="block border-b border-line py-3 text-snow hover:text-snow">About</a></li>
+                <li><a href="portfolio.html" class="block border-b border-line py-3 text-snow hover:text-snow">Portofolio</a></li>
+                <li><a href="grade.html" class="block border-b border-line py-3 text-snow hover:text-snow">Nilai</a></li>
+                <li><a href="registration.html" class="block border-b border-line py-3 text-snow hover:text-snow">Registrasi</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-5xl flex-1 px-5 sm:px-8">
+
+        <section class="pb-10 pt-14">
+            <h1 class=" text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">Student Grade<br>Management System</h1>
+            <p class="mt-5 max-w-xl leading-relaxed text-mute">
+                Isi nama, NIM, dan tiga nilai tugas (0 sampai 100). Rata-rata dibulatkan untuk menentukan huruf,
+                tetapi tetap ditampilkan dengan dua angka di belakang koma.
+            </p>
+        </section>
+
+        <div class="border-t border-line pt-10">
+            <form id="gradeForm" novalidate class="max-w-2xl space-y-5">
+                <div class="grid gap-5 sm:grid-cols-2">
+                    <div>
+                        <label for="studentName" class="mb-2 block text-sm text-mute">Nama mahasiswa</label>
+                        <input type="text" id="studentName" required
+                            class="w-full border border-line bg-panel px-4 py-3 text-snow transition focus:border-snow focus:outline-none focus:ring-2 focus:ring-accent/30">
+                        <p id="err-studentName" class="mt-2 hidden text-sm text-red-400"></p>
+                    </div>
+                    <div>
+                        <label for="nim" class="mb-2 block text-sm text-mute">NIM</label>
+                        <input type="text" id="nim" required
+                            class="w-full border border-line bg-panel px-4 py-3 text-snow transition focus:border-snow focus:outline-none focus:ring-2 focus:ring-accent/30">
+                        <p id="err-nim" class="mt-2 hidden text-sm text-red-400"></p>
+                    </div>
+                </div>
+                <div class="grid gap-5 sm:grid-cols-3">
+                    <div>
+                        <label for="task1" class="mb-2 block text-sm text-mute">Assignment 1</label>
+                        <input type="text" id="task1" required inputmode="decimal"
+                            class="w-full border border-line bg-panel px-4 py-3 text-snow transition focus:border-snow focus:outline-none focus:ring-2 focus:ring-accent/30">
+                        <p id="err-task1" class="mt-2 hidden text-sm text-red-400"></p>
+                    </div>
+                    <div>
+                        <label for="task2" class="mb-2 block text-sm text-mute">Assignment 2</label>
+                        <input type="text" id="task2" required inputmode="decimal"
+                            class="w-full border border-line bg-panel px-4 py-3 text-snow transition focus:border-snow focus:outline-none focus:ring-2 focus:ring-accent/30">
+                        <p id="err-task2" class="mt-2 hidden text-sm text-red-400"></p>
+                    </div>
+                    <div>
+                        <label for="task3" class="mb-2 block text-sm text-mute">Assignment 3</label>
+                        <input type="text" id="task3" required inputmode="decimal"
+                            class="w-full border border-line bg-panel px-4 py-3 text-snow transition focus:border-snow focus:outline-none focus:ring-2 focus:ring-accent/30">
+                        <p id="err-task3" class="mt-2 hidden text-sm text-red-400"></p>
+                    </div>
+                </div>
+                <div class="flex flex-col gap-3 pt-2 sm:flex-row">
+                    <button type="submit" class="bg-accent px-6 py-3 text-center font-bold text-ink transition hover:bg-snow focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ink">Hitung nilai</button>
+                    <button type="reset" class="border border-line px-6 py-3 text-center font-bold text-snow transition hover:border-snow hover:text-snow focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">Reset</button>
+                </div>
+            </form>
+
+            <p id="feedback" role="status" aria-live="polite" class="mt-4 min-h-[1.5rem] text-sm font-medium"></p>
+
+            <section id="report" class="mt-4 hidden max-w-2xl border border-line bg-panel p-5">
+                <div class="flex items-baseline justify-between gap-4 border-b border-line pb-4">
+                    <div>
+                        <p id="resultName" class="font-semibold text-snow"></p>
+                        <p id="resultNIM" class="text-sm text-mute"></p>
+                    </div>
+                    <p id="resultGrade" class="text-3xl font-semibold text-snow"></p>
+                </div>
+                <div class="mt-4 flex flex-wrap gap-x-8 gap-y-1 text-sm text-mute">
+                    <p id="resultAverage"></p>
+                    <p id="resultPoint"></p>
+                </div>
+            </section>
+        </div>
+
+        <section class="mt-12 border-t border-line pt-10">
+            <h2 class="text-sm text-mute">Riwayat</h2>
+            <p id="history-empty" class="mt-4 text-sm text-mute">Belum ada perhitungan. Riwayat hanya tersimpan selama halaman ini terbuka.</p>
+            <ul id="history" class="mt-4 grid max-w-2xl gap-3 sm:grid-cols-2"></ul>
+        </section>
+
+        <section class="mt-12 border-t border-line pt-10">
+            <h2 class="text-sm text-mute">Standar nilai UNAI</h2>
+            <table class="mt-4 w-full max-w-md text-left text-sm">
+                <thead><tr class="border-b border-line text-mute"><th scope="col" class="py-2 pr-6 font-normal">Rentang</th><th scope="col" class="py-2 pr-6 font-normal">Huruf</th><th scope="col" class="py-2 font-normal">Poin</th></tr></thead>
+                <tbody><tr class="border-b border-line"><td class="py-2 pr-6">96-100</td><td class="py-2 pr-6">A</td><td class="py-2">4.00</td></tr><tr class="border-b border-line"><td class="py-2 pr-6">90-95</td><td class="py-2 pr-6">A-</td><td class="py-2">3.67</td></tr><tr class="border-b border-line"><td class="py-2 pr-6">86-89</td><td class="py-2 pr-6">B+</td><td class="py-2">3.33</td></tr><tr class="border-b border-line"><td class="py-2 pr-6">80-85</td><td class="py-2 pr-6">B</td><td class="py-2">3.00</td></tr><tr class="border-b border-line"><td class="py-2 pr-6">76-79</td><td class="py-2 pr-6">B-</td><td class="py-2">2.67</td></tr><tr class="border-b border-line"><td class="py-2 pr-6">70-75</td><td class="py-2 pr-6">C+</td><td class="py-2">2.33</td></tr><tr class="border-b border-line"><td class="py-2 pr-6">65-69</td><td class="py-2 pr-6">C</td><td class="py-2">2.00</td></tr><tr class="border-b border-line"><td class="py-2 pr-6">60-64</td><td class="py-2 pr-6">C-</td><td class="py-2">1.67</td></tr><tr class="border-b border-line"><td class="py-2 pr-6">55-59</td><td class="py-2 pr-6">D+</td><td class="py-2">1.33</td></tr><tr class="border-b border-line"><td class="py-2 pr-6">50-54</td><td class="py-2 pr-6">D</td><td class="py-2">1.00</td></tr><tr class="border-b border-line"><td class="py-2 pr-6">0-49</td><td class="py-2 pr-6">F</td><td class="py-2">0.00</td></tr></tbody>
+            </table>
+            <p class="mt-3 text-xs text-mute">Pedoman Akademik UNAI 2023-2028, Sec 8.1.5, hal. 56.</p>
+        </section>
+
+    </main>
+
+    <footer class="mt-24 border-t border-line">
+        <div class="mx-auto flex w-full max-w-5xl flex-col gap-4 px-5 py-8 text-xs text-mute sm:flex-row sm:items-center sm:justify-between sm:px-8">
+            <p>&copy; 2026 Rafael Alfaro Ataupah. Sistem Informasi, FTI UNAI.</p>
+            <p class="flex gap-5">
+                <a href="mailto:2582007@unai.edu" class="transition hover:text-snow focus:outline-none focus-visible:text-snow">Email</a>
+                <a href="https://github.com/Rafael-2582007" target="_blank" rel="noopener noreferrer" class="transition hover:text-snow focus:outline-none focus-visible:text-snow">GitHub</a>
+                <a href="https://www.instagram.com/rrafaelalfaro/" target="_blank" rel="noopener noreferrer" class="transition hover:text-snow focus:outline-none focus-visible:text-snow">Instagram</a>
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>

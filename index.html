@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Website portofolio Rafael Alfaro Ataupah, mahasiswa Sistem Informasi UNAI.">
+    <title>Home | Rafael Alfaro Ataupah</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="assets/js/tailwind-config.js"></script>
+    <script src="assets/js/main.js" defer></script>
+</head>
+<body class="flex min-h-screen flex-col bg-ink font-body text-snow antialiased">
+
+    <header class="border-b border-line">
+        <nav aria-label="Navigasi utama" class="mx-auto flex w-full max-w-5xl items-center justify-between px-5 py-4 sm:px-8">
+            <a href="index.html" class="flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                <img src="assets/images/logo.png" alt="Logo Rafael" class="h-11 w-auto">
+                <span class="text-lg font-semibold tracking-tight">Rafael</span>
+            </a>
+
+            <ul class="hidden items-center gap-7 text-sm md:flex">
+                <li><a href="index.html" aria-current="page" class="border-b-2 border-snow pb-1 text-snow">Home</a></li>
+                <li><a href="about.html" class="border-b-2 border-transparent pb-1 text-mute transition hover:text-snow focus:outline-none focus-visible:text-snow">About</a></li>
+                <li><a href="portfolio.html" class="border-b-2 border-transparent pb-1 text-mute transition hover:text-snow focus:outline-none focus-visible:text-snow">Portofolio</a></li>
+                <li><a href="grade.html" class="border-b-2 border-transparent pb-1 text-mute transition hover:text-snow focus:outline-none focus-visible:text-snow">Nilai</a></li>
+                <li><a href="registration.html" class="border-b-2 border-transparent pb-1 text-mute transition hover:text-snow focus:outline-none focus-visible:text-snow">Registrasi</a></li>
+            </ul>
+
+            <button id="menu-btn" type="button" aria-controls="mobile-menu" aria-expanded="false"
+                class="border border-line px-3 py-2 text-sm text-snow transition hover:border-snow hover:text-snow focus:outline-none focus-visible:ring-2 focus-visible:ring-accent md:hidden">
+                menu
+            </button>
+        </nav>
+
+        <div id="mobile-menu" class="hidden border-t border-line px-5 text-sm md:hidden">
+            <ul>
+                <li><a href="index.html" class="block border-b border-line py-3 text-snow hover:text-snow">Home</a></li>
+                <li><a href="about.html" class="block border-b border-line py-3 text-snow hover:text-snow">About</a></li>
+                <li><a href="portfolio.html" class="block border-b border-line py-3 text-snow hover:text-snow">Portofolio</a></li>
+                <li><a href="grade.html" class="block border-b border-line py-3 text-snow hover:text-snow">Nilai</a></li>
+                <li><a href="registration.html" class="block border-b border-line py-3 text-snow hover:text-snow">Registrasi</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-5xl flex-1 px-5 sm:px-8">
+
+        <section class="grid items-center gap-12 pb-16 pt-16 md:grid-cols-[1fr_240px] md:pt-24">
+            <div>
+                <h1 class="text-4xl font-semibold leading-tight tracking-tight sm:text-6xl">Rafael Alfaro Ataupah</h1>
+                <p class="mt-4 text-xl text-snow">Mahasiswa Sistem Informasi, Universitas Advent Indonesia.</p>
+                <p class="mt-5 max-w-lg leading-relaxed text-mute">
+                    Saya sedang belajar pengembangan web. Di website ini saya mengumpulkan
+                    project yang pernah saya kerjakan.
+                </p>
+                <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+                    <a href="portfolio.html" class="bg-accent px-6 py-3 text-center font-bold text-ink transition hover:bg-snow focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ink">Lihat portofolio</a>
+                    <a href="about.html" class="border border-line px-6 py-3 text-center font-bold text-snow transition hover:border-snow hover:text-snow focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">Tentang saya</a>
+                </div>
+            </div>
+
+            <img src="https://i.ibb.co.com/BHZqhKTt/FOTOSAYA.jpg" alt="Foto Rafael Alfaro Ataupah"
+                class="mx-auto aspect-[3/4] w-56 object-cover md:w-full">
+        </section>
+
+        <section class="border-t border-line py-12">
+            <dl class="divide-y divide-line">
+                <div class="grid gap-1 py-5 sm:grid-cols-[160px_1fr] sm:gap-8">
+                    <dt class="text-mute">Fokus</dt>
+                    <dd>Pengembangan web: HTML, CSS, Tailwind CSS, dan JavaScript.</dd>
+                </div>
+                <div class="grid gap-1 py-5 sm:grid-cols-[160px_1fr] sm:gap-8">
+                    <dt class="text-mute">Studi</dt>
+                    <dd>Sistem Informasi, semester 3, Fakultas Teknologi Informasi.</dd>
+                </div>
+                <div class="grid gap-1 py-5 sm:grid-cols-[160px_1fr] sm:gap-8">
+                    <dt class="text-mute">Minat</dt>
+                    <dd>Musik, film, dan olahraga.</dd>
+                </div>
+            </dl>
+        </section>
+
+    </main>
+
+    <footer class="mt-24 border-t border-line">
+        <div class="mx-auto flex w-full max-w-5xl flex-col gap-4 px-5 py-8 text-xs text-mute sm:flex-row sm:items-center sm:justify-between sm:px-8">
+            <p>&copy; 2026 Rafael Alfaro Ataupah. Sistem Informasi, FTI UNAI.</p>
+            <p class="flex gap-5">
+                <a href="mailto:2582007@unai.edu" class="transition hover:text-snow focus:outline-none focus-visible:text-snow">Email</a>
+                <a href="https://github.com/Rafael-2582007" target="_blank" rel="noopener noreferrer" class="transition hover:text-snow focus:outline-none focus-visible:text-snow">GitHub</a>
+                <a href="https://www.instagram.com/rrafaelalfaro/" target="_blank" rel="noopener noreferrer" class="transition hover:text-snow focus:outline-none focus-visible:text-snow">Instagram</a>
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>

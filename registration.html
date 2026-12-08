@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Form registrasi dengan validasi JavaScript.">
+    <title>Registrasi | Rafael Alfaro Ataupah</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="assets/js/tailwind-config.js"></script>
+    <script src="assets/js/main.js" defer></script>
+    <script src="assets/js/form-utils.js" defer></script>
+    <script src="assets/js/register.js" defer></script>
+</head>
+<body class="flex min-h-screen flex-col bg-ink font-body text-snow antialiased">
+
+    <header class="border-b border-line">
+        <nav aria-label="Navigasi utama" class="mx-auto flex w-full max-w-5xl items-center justify-between px-5 py-4 sm:px-8">
+            <a href="index.html" class="flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                <img src="assets/images/logo.png" alt="Logo Rafael" class="h-11 w-auto">
+                <span class="text-lg font-semibold tracking-tight">Rafael</span>
+            </a>
+
+            <ul class="hidden items-center gap-7 text-sm md:flex">
+                <li><a href="index.html" class="border-b-2 border-transparent pb-1 text-mute transition hover:text-snow focus:outline-none focus-visible:text-snow">Home</a></li>
+                <li><a href="about.html" class="border-b-2 border-transparent pb-1 text-mute transition hover:text-snow focus:outline-none focus-visible:text-snow">About</a></li>
+                <li><a href="portfolio.html" class="border-b-2 border-transparent pb-1 text-mute transition hover:text-snow focus:outline-none focus-visible:text-snow">Portofolio</a></li>
+                <li><a href="grade.html" class="border-b-2 border-transparent pb-1 text-mute transition hover:text-snow focus:outline-none focus-visible:text-snow">Nilai</a></li>
+                <li><a href="registration.html" aria-current="page" class="border-b-2 border-snow pb-1 text-snow">Registrasi</a></li>
+            </ul>
+
+            <button id="menu-btn" type="button" aria-controls="mobile-menu" aria-expanded="false"
+                class="border border-line px-3 py-2 text-sm text-snow transition hover:border-snow hover:text-snow focus:outline-none focus-visible:ring-2 focus-visible:ring-accent md:hidden">
+                menu
+            </button>
+        </nav>
+
+        <div id="mobile-menu" class="hidden border-t border-line px-5 text-sm md:hidden">
+            <ul>
+                <li><a href="index.html" class="block border-b border-line py-3 text-snow hover:text-snow">Home</a></li>
+                <li><a href="about.html" class="block border-b border-line py-3 text-snow hover:text-snow">About</a></li>
+                <li><a href="portfolio.html" class="block border-b border-line py-3 text-snow hover:text-snow">Portofolio</a></li>
+                <li><a href="grade.html" class="block border-b border-line py-3 text-snow hover:text-snow">Nilai</a></li>
+                <li><a href="registration.html" class="block border-b border-line py-3 text-snow hover:text-snow">Registrasi</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-5xl flex-1 px-5 sm:px-8">
+
+        <section class="pb-10 pt-14">
+            <h1 class=" text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">Registrasi</h1>
+            <p class="mt-5 max-w-xl leading-relaxed text-mute">
+                Demo front-end, data tidak dikirim ke mana pun. Gunakan data fiktif untuk mencoba.
+            </p>
+        </section>
+
+        <form id="registerForm" novalidate class="grid max-w-2xl gap-5 border-t border-line pt-10 sm:grid-cols-2">
+                <div>
+                    <label for="firstName" class="mb-2 block text-sm text-mute">Nama depan</label>
+                    <input type="text" id="firstName" required autocomplete="given-name"
+                        class="w-full border border-line bg-panel px-4 py-3 text-snow transition focus:border-snow focus:outline-none focus:ring-2 focus:ring-accent/30">
+                    <p class="mt-1 text-xs text-mute/70">Maksimal 40 karakter.</p>
+                    <p id="err-firstName" class="mt-1 hidden text-sm text-red-400"></p>
+                </div>
+                <div>
+                    <label for="lastName" class="mb-2 block text-sm text-mute">Nama belakang</label>
+                    <input type="text" id="lastName" required autocomplete="family-name"
+                        class="w-full border border-line bg-panel px-4 py-3 text-snow transition focus:border-snow focus:outline-none focus:ring-2 focus:ring-accent/30">
+                    <p class="mt-1 text-xs text-mute/70">Maksimal 40 karakter.</p>
+                    <p id="err-lastName" class="mt-1 hidden text-sm text-red-400"></p>
+                </div>
+                <div>
+                    <label for="nim" class="mb-2 block text-sm text-mute">NIM</label>
+                    <input type="text" id="nim" required inputmode="numeric"
+                        class="w-full border border-line bg-panel px-4 py-3 text-snow transition focus:border-snow focus:outline-none focus:ring-2 focus:ring-accent/30">
+                    <p class="mt-1 text-xs text-mute/70">Angka saja, maksimal 7 digit.</p>
+                    <p id="err-nim" class="mt-1 hidden text-sm text-red-400"></p>
+                </div>
+                <div>
+                    <label for="phone" class="mb-2 block text-sm text-mute">Nomor telepon</label>
+                    <input type="text" id="phone" required inputmode="numeric" autocomplete="tel"
+                        class="w-full border border-line bg-panel px-4 py-3 text-snow transition focus:border-snow focus:outline-none focus:ring-2 focus:ring-accent/30">
+                    <p class="mt-1 text-xs text-mute/70">Angka saja, maksimal 15 digit.</p>
+                    <p id="err-phone" class="mt-1 hidden text-sm text-red-400"></p>
+                </div>
+            <div class="sm:col-span-2">
+                <div>
+                    <label for="email" class="mb-2 block text-sm text-mute">Email</label>
+                    <input type="email" id="email" required autocomplete="email"
+                        class="w-full border border-line bg-panel px-4 py-3 text-snow transition focus:border-snow focus:outline-none focus:ring-2 focus:ring-accent/30">
+                    <p class="mt-1 text-xs text-mute/70">Harus berakhiran @unai.edu.</p>
+                    <p id="err-email" class="mt-1 hidden text-sm text-red-400"></p>
+                </div>
+            </div>
+            <div class="sm:col-span-2">
+                <div>
+                    <label for="password" class="mb-2 block text-sm text-mute">Password</label>
+                    <input type="password" id="password" required autocomplete="new-password"
+                        class="w-full border border-line bg-panel px-4 py-3 text-snow transition focus:border-snow focus:outline-none focus:ring-2 focus:ring-accent/30">
+                    <p class="mt-1 text-xs text-mute/70">8 sampai 16 karakter, ada huruf besar, huruf kecil, dan angka. Tanpa simbol atau spasi.</p>
+                    <p id="err-password" class="mt-1 hidden text-sm text-red-400"></p>
+                </div>
+            </div>
+            <div class="sm:col-span-2">
+                <button type="submit" class="w-full bg-accent px-6 py-3 text-center font-bold text-ink transition hover:bg-snow focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ink">Daftar</button>
+            </div>
+        </form>
+
+    </main>
+
+    <footer class="mt-24 border-t border-line">
+        <div class="mx-auto flex w-full max-w-5xl flex-col gap-4 px-5 py-8 text-xs text-mute sm:flex-row sm:items-center sm:justify-between sm:px-8">
+            <p>&copy; 2026 Rafael Alfaro Ataupah. Sistem Informasi, FTI UNAI.</p>
+            <p class="flex gap-5">
+                <a href="mailto:2582007@unai.edu" class="transition hover:text-snow focus:outline-none focus-visible:text-snow">Email</a>
+                <a href="https://github.com/Rafael-2582007" target="_blank" rel="noopener noreferrer" class="transition hover:text-snow focus:outline-none focus-visible:text-snow">GitHub</a>
+                <a href="https://www.instagram.com/rrafaelalfaro/" target="_blank" rel="noopener noreferrer" class="transition hover:text-snow focus:outline-none focus-visible:text-snow">Instagram</a>
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
